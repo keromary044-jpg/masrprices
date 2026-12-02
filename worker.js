@@ -141,17 +141,17 @@ async function productPageHandler(request, env) {
   const availabilityLabel = value => availabilityLabels[String(value || "unknown")] || availabilityLabels.unknown;
   const primaryAvailability = item.priceAvailability ? '<p class="muted">حالة التوفر: ' + escapeHtml(availabilityLabel(item.priceAvailability)) + '</p>' : "";
   const hasAvailability = offers.some(offer => offer.availability);
-  const excludedCategory = /(أدوية|دواء|وقود|بنزين|سولار|ديزل|زيوت|شحوم|مواد\\s*تشحيم|أسهم|بورصة|أسلحة|سلاح|ذخيرة|سكاكين|كحول|تبغ|سجائر|نيكوتين|فيب|مخدرات|حشيش|قنب|ماريجوانا|CBD|مقامرة|مراهنات|رهان)/i.test(String(item.category || ""));
-  const productSpecs = (String(item.name || "").match(/\\d+(?:\\.\\d+)?\\s*(?:GB|TB|جيجابايت|تيرابايت|جم|غرام|مل|لتر|كجم|كغ)/gi) || []).map(value => value.replace(/\\s+/g,"").toLowerCase());
+  const excludedCategory = /(أدوية|دواء|وقود|بنزين|سولار|ديزل|زيوت|شحوم|مواد[ \t]*تشحيم|أسهم|بورصة|أسلحة|سلاح|ذخيرة|سكاكين|كحول|تبغ|سجائر|نيكوتين|فيب|مخدرات|حشيش|قنب|ماريجوانا|CBD|مقامرة|مراهنات|رهان)/i.test(String(item.category || ""));
+  const productSpecs = (String(item.name || "").match(/[0-9]+(?:[.][0-9]+)?[ \t]*(?:GB|TB|جيجابايت|تيرابايت|جم|غرام|مل|لتر|كجم|كغ)/gi) || []).map(value => value.replace(/[ \t]+/g,"").toLowerCase());
   const hasFreshVerifiedOffer = offers.some(offer => {
     const sourceUrl = String(offer.source || "");
     const checked = Date.parse(String(offer.checkedAt || "").slice(0,10) + "T00:00:00Z");
     const age = Math.floor((Date.now() - checked) / 86400000);
-    const direct = /^https:\/\//i.test(sourceUrl) && !/google\\.com\\/search|priceteq\\.com\\/eg\\/phones/i.test(sourceUrl) &&
-      (/\\/(product|products|item|items|p|dp)\\//i.test(sourceUrl) ||
-       (String(item.sourceLabel || "").includes("صفحة المنتج") && !/priceteq\\.com/i.test(sourceUrl)) ||
-       (sourceUrl.toLowerCase().startsWith("https://www.eand.com.eg/") && String(item.sourceLabel || "").includes("صفحة باقات")));
-    const variant = String(offer.variant || "").replace(/\\s+/g,"").toLowerCase();
+    const lowerSource = sourceUrl.toLowerCase();
+    const productPath = sourceUrl.split("/").some(segment => ["product","products","item","items","p","dp"].includes(segment.toLowerCase()));
+    const officialPlan = lowerSource.startsWith("https://www.eand.com.eg/") && String(item.sourceLabel || "").includes("صفحة باقات");
+    const direct = lowerSource.startsWith("https://") && !lowerSource.includes("google.com/search") && !lowerSource.includes("priceteq.com/eg/phones") && (productPath || (String(item.sourceLabel || "").includes("صفحة المنتج") && !lowerSource.includes("priceteq.com")) || officialPlan);
+    const variant = String(offer.variant || "").replace(/[ \t]+/g,"").toLowerCase();
     return age >= 0 && age <= 7 && Number(offer.price) > 0 && direct && productSpecs.every(spec => variant.includes(spec));
   });
   const canIndex = !excludedCategory && hasFreshVerifiedOffer;
