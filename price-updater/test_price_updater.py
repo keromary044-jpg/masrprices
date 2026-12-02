@@ -33,13 +33,13 @@ class PriceUpdaterTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             config_path = Path(tmp) / "price-feeds.json"
             config_path.write_text(json.dumps({"sources": sources}), encoding="utf-8")
-            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}), \\
-                 patch("github_actions_updater.CONFIG", config_path), \\
-                 patch("github_actions_updater.load_catalogs", return_value={}), \\
-                 patch("github_actions_updater.expire_stale_offers", return_value=(0, 0)), \\
-                 patch("github_actions_updater.get_json") as mocked_get:
-                self.assertEqual(main(), 0)
-                mocked_get.assert_not_called()
+            with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}):
+                with patch("github_actions_updater.CONFIG", config_path):
+                    with patch("github_actions_updater.load_catalogs", return_value={}):
+                        with patch("github_actions_updater.expire_stale_offers", return_value=(0, 0)):
+                            with patch("github_actions_updater.get_json") as mocked_get:
+                                self.assertEqual(main(), 0)
+                                mocked_get.assert_not_called()
 
     def setUp(self):
         self.product = {"id":"p1","name":"سامسونج جالاكسي A56","brand":"Samsung","price":100}
