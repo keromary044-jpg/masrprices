@@ -19,6 +19,7 @@ EXCLUDED_PRICE_CATALOGS = {
     # These need dedicated, separately authorized data integrations.
     "medicines.json", "stocks.json", "real-estate.json", "market-rates.json", "fuel.json", "car-oils-lubricants.json",
 }
+BLOCKED_ADAPTERS = {"pricelens", "apish_jumia", "apish_noon", "sama_link", "egid_worker_proxy", "open_prices", "raneen"}
 MAX_BYTES = 5_000_000
 MAX_PAGES = 10
 
@@ -52,34 +53,8 @@ def get_json(url, headers=None, timeout=30):
     return json.loads(raw.decode("utf-8"))
 
 def apish_error_diagnostic(exc):
-    """Return safe, provider-supplied billing diagnostics without exposing credentials."""
-    details = {}
-    headers = getattr(exc, "headers", None)
-    if headers:
-        request_id = headers.get("x-request-id")
-        if request_id:
-            details["request_id"] = str(request_id)[:160]
-    try:
-        raw = exc.read(12000)
-        body = json.loads(raw.decode("utf-8", errors="replace")) if raw else {}
-    except Exception:
-        body = {}
-    if isinstance(body, dict):
-        for key in (
-            "error", "message", "credits_required", "credits_remaining",
-            "key_cap", "key_spent", "spend_limit", "limit", "spent", "resets_at"
-        ):
-            value = body.get(key)
-            if isinstance(value, (str, int, float)) and not isinstance(value, bool):
-                details[key] = str(value)[:500] if isinstance(value, str) else value
-        nested = body.get("details")
-        if isinstance(nested, dict):
-            for key in ("error", "credits_required", "credits_remaining", "key_cap",
-                        "key_spent", "spend_limit", "limit", "spent", "resets_at"):
-                value = nested.get(key)
-                if isinstance(value, (str, int, float)) and not isinstance(value, bool):
-                    details[key] = str(value)[:500] if isinstance(value, str) else value
-    return details
+    """API.SH billing diagnostics are intentionally disabled; no provider request is made."""
+    return {"blocked": True, "reason": "API.SH is prohibited by project policy"}
 
 def load_catalogs():
     catalogs = {}
@@ -419,80 +394,9 @@ def run_pricelens(source, catalogs, checked_at):
     return accepted
 
 def run_apish_jumia(source, catalogs, checked_at):
-    """Fetch bounded Egypt Jumia search results and accept exact, buyable EGP matches."""
-    secret_name = source.get("secret_env", "APISH_API_KEY")
-    key = os.environ.get(secret_name, "").strip()
-    if not key:
-        print(f"PENDING {source['id']}: missing GitHub secret {secret_name}")
-        return 0
-
-    coverage = source.get("coverage", [])
-    source_catalogs = {name: catalog for name, catalog in catalogs.items() if name in coverage}
-    source_index = build_exact_index(source_catalogs)
-    candidates = build_search_candidates(source_catalogs, checked_at)
-
-    if not candidates:
-        print(f"OK {source['id']}: no eligible catalog products")
-        return 0
-
-    max_calls = source.get("max_calls_per_run", 20)
-    if not isinstance(max_calls, int) or max_calls < 1:
-        raise ValueError("API.SH max_calls_per_run must be a positive integer")
-    max_calls = min(max_calls, 15)
-
-    # Rotate deterministically through the catalog to stay within the free monthly allowance.
-    # Search unpriced phones first. Attempts are persisted so failed searches
-    # move behind phones that have not yet been checked.
-    selected = candidates[:min(max_calls, len(candidates))]
-
-    accepted = scanned = request_errors = 0
-    endpoint = source.get("endpoint", "https://api.api.sh/jumia/v1/search")
-    if not valid_https(endpoint):
-        raise ValueError("Invalid API.SH endpoint")
-    headers = {"x-api-key": key}
-    for name, brand, catalog_product in selected:
-        params = urllib.parse.urlencode({
-            "q": name, "country": "eg", "sort": "lowest-price", "page": 1
-        })
-        try:
-            # Keep the complete daily job bounded even when the provider is slow.
-            payload = get_json(endpoint + "?" + params, headers, timeout=120)
-        except Exception as exc:
-            request_errors += 1
-            status = getattr(exc, "code", "")
-            if status == 402:
-                diagnostic = apish_error_diagnostic(exc)
-                print(f"BLOCKED {source['id']}: API.SH 402 billing restriction; diagnostics={json.dumps(diagnostic, ensure_ascii=False, sort_keys=True)}; stopping this source without spending more calls")
-                break
-            print(f"WARNING {source['id']}: one product search failed ({type(exc).__name__} status={status}); continuing")
-            continue
-        mark_search_attempt(catalog_product, checked_at)
-        if not isinstance(payload, dict) or payload.get("success") is False:
-            raise ValueError("API.SH returned an unsuccessful Jumia response")
-        if payload.get("country") not in (None, "eg", "EG"):
-            raise ValueError("API.SH response is not for the Egypt storefront")
-        products = payload.get("products")
-        if not isinstance(products, list):
-            raise ValueError("API.SH Jumia response has no products array")
-        scanned += len(products)
-        for item in products:
-            if not isinstance(item, dict) or item.get("buyable") is not True:
-                continue
-            product_url = item.get("url")
-            if not valid_https(product_url):
-                continue
-            host = urllib.parse.urlparse(product_url).hostname or ""
-            if host.lower() not in ("www.jumia.com.eg", "jumia.com.eg"):
-                continue
-            # API.SH's country=eg storefront returns Egypt-local prices (EGP).
-            accepted += apply_offer(
-                source_index, item.get("name"), item.get("brand"),
-                item.get("price"), "Jumia Egypt", product_url,
-                payload.get("fetched_at") or checked_at, "API.SH — Jumia Egypt"
-            )
-    print(f"OK {source['id']}: matched {accepted} exact buyable Jumia Egypt offers from {scanned} results; searched {len(selected)} catalog products; request_errors={request_errors}")
-    return accepted
-
+    """Hard-disabled: API.SH must never be called, including from tests."""
+    print(f"BLOCKED {source.get('id', 'apish-jumia')}: API.SH is prohibited by project policy")
+    return 0
 
 def bilingual(value):
     if isinstance(value, dict):
@@ -500,75 +404,9 @@ def bilingual(value):
     return value or ""
 
 def run_apish_noon(source, catalogs, checked_at):
-    """Fetch bounded Egypt noon search results and accept exact, in-stock EGP matches."""
-    secret_name = source.get("secret_env", "APISH_API_KEY")
-    key = os.environ.get(secret_name, "").strip()
-    if not key:
-        print(f"PENDING {source['id']}: missing GitHub secret {secret_name}")
-        return 0
-
-    coverage = source.get("coverage", [])
-    source_catalogs = {name: catalog for name, catalog in catalogs.items() if name in coverage}
-    source_index = build_exact_index(source_catalogs)
-    candidates = build_search_candidates(source_catalogs, checked_at, rotation_offset=1)
-
-    if not candidates:
-        print(f"OK {source['id']}: no eligible catalog products")
-        return 0
-
-    max_calls = source.get("max_calls_per_run", 3)
-    if not isinstance(max_calls, int) or max_calls < 1:
-        raise ValueError("API.SH noon max_calls_per_run must be a positive integer")
-    max_calls = min(max_calls, 15)
-    # Rotate across catalogs; count an attempt only after a successful API response.
-    selected = candidates[:min(max_calls, len(candidates))]
-
-    accepted = scanned = request_errors = 0
-    endpoint = source.get("endpoint", "https://api.api.sh/noon/v1/search")
-    if not valid_https(endpoint):
-        raise ValueError("Invalid API.SH noon endpoint")
-    headers = {"x-api-key": key}
-    for name, brand, catalog_product in selected:
-        params = urllib.parse.urlencode({
-            "q": name, "country": "eg", "language": "ar", "sort": "price_asc", "page": 1, "limit": 50
-        })
-        try:
-            payload = get_json(endpoint + "?" + params, headers, timeout=120)
-        except Exception as exc:
-            request_errors += 1
-            status = getattr(exc, "code", "")
-            if status == 402:
-                diagnostic = apish_error_diagnostic(exc)
-                print(f"BLOCKED {source['id']}: API.SH 402 billing restriction; diagnostics={json.dumps(diagnostic, ensure_ascii=False, sort_keys=True)}; stopping this source without spending more calls")
-                break
-            print(f"WARNING {source['id']}: one product search failed ({type(exc).__name__} status={status}); continuing")
-            continue
-        mark_search_attempt(catalog_product, checked_at)
-        if not isinstance(payload, dict) or payload.get("success") is False:
-            raise ValueError("API.SH returned an unsuccessful noon response")
-        if payload.get("country") not in (None, "eg", "EG"):
-            raise ValueError("API.SH response is not for the Egypt storefront")
-        products = payload.get("products")
-        if not isinstance(products, list):
-            raise ValueError("API.SH noon response has no products array")
-        scanned += len(products)
-        for item in products:
-            if not isinstance(item, dict) or item.get("in_stock") is not True:
-                continue
-            product_url = item.get("url")
-            if not valid_https(product_url):
-                continue
-            host = (urllib.parse.urlparse(product_url).hostname or "").lower()
-            if host not in ("www.noon.com", "noon.com"):
-                continue
-            accepted += apply_offer(
-                source_index, item.get("name"), item.get("brand"),
-                item.get("price"), "Noon Egypt", product_url,
-                payload.get("fetched_at") or checked_at, "API.SH — Noon Egypt"
-            )
-    print(f"OK {source['id']}: matched {accepted} exact in-stock noon offers from {scanned} results; searched {len(selected)} catalog products; request_errors={request_errors}")
-    return accepted
-
+    """Hard-disabled: API.SH must never be called, including from tests."""
+    print(f"BLOCKED {source.get('id', 'apish-noon')}: API.SH is prohibited by project policy")
+    return 0
 
 def run_sama_link(source, catalogs, checked_at):
     secret_name = source.get("secret_env", "SAMA_LINK_API_KEY")
@@ -953,13 +791,20 @@ def main():
     accepted_total = 0
     failures = 0
     active_count = 0
+    blocked_sources = sum(
+        1 for source in sources
+        if isinstance(source, dict) and source.get("adapter") in BLOCKED_ADAPTERS
+    )
     for source in sources:
         if not isinstance(source, dict) or not source.get("active", False):
             continue
-        active_count += 1
         source_id = str(source.get("id") or "unnamed")
+        adapter = str(source.get("adapter") or "")
+        if adapter in BLOCKED_ADAPTERS:
+            print(f"BLOCKED {source_id}: provider access is not authorized by current project policy")
+            continue
+        active_count += 1
         try:
-            adapter = source.get("adapter")
             if adapter == "pricelens":
                 accepted = run_pricelens(source, catalogs, checked_at)
             elif adapter == "sama_link":
@@ -991,12 +836,12 @@ def main():
             output_data = catalogs[filename]
         (ROOT / filename).write_text(json.dumps(output_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pending = sum(1 for s in sources if isinstance(s, dict) and not s.get("active", False))
-    print(f"SUMMARY accepted={accepted_total} updated_files={len(changed)} active_sources={active_count} pending_sources={pending} failures={failures}")
+    print(f"SUMMARY accepted={accepted_total} updated_files={len(changed)} active_sources={active_count} pending_sources={pending} blocked_sources={blocked_sources} failures={failures}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
             summary.write("## MasrPrices price source update\n")
             summary.write(f"- Cairo time: {checked_at}\n- Accepted exact matches: {accepted_total}\n")
-            summary.write(f"- Updated catalog files: {len(changed)}\n- Active sources: {active_count}\n- Pending sources: {pending}\n- Failed sources: {failures}\n")
+            summary.write(f"- Updated catalog files: {len(changed)}\n- Active sources: {active_count}\n- Pending sources: {pending}\n- Blocked sources: {blocked_sources}\n- Failed sources: {failures}\n")
     return 1 if failures else 0
 
 if __name__ == "__main__":

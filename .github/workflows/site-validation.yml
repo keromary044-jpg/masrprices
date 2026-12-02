@@ -106,7 +106,7 @@ jobs:
           assert all(product_slugs) and len(product_slugs) == len(set(product_slugs)), "SEO product slugs are missing or duplicated"
 
           # Product detail pages are intentionally indexable only while at least one
-          # exact-variant, direct retailer offer was verified within the last 7 days.
+          # exact-variant, direct retailer offer was verified as explicitly buyable/in-stock within the last 7 days.
           # Keep this eligibility rule aligned with functions/products/[slug].js.
           from datetime import datetime, timezone
           today_utc = datetime.now(timezone.utc).date()
@@ -125,6 +125,9 @@ jobs:
                   age = (today_utc - checked).days
                   price = float(offer.get("price"))
               except (TypeError, ValueError):
+                  return False
+              availability = str(offer.get("availability") or product.get("priceAvailability") or "").strip().casefold().replace("-", "_").replace(" ", "_")
+              if availability not in {"in_stock", "available", "buyable", "متوفر", "متاح"}:
                   return False
               if age < 0 or age > 7 or price <= 0 or not offer_is_direct(product, offer):
                   return False
