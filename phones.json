@@ -806,10 +806,10 @@
       "brand": "HONOR",
       "category": "اقتصادي ومتوسط",
       "release": "2026",
-      "priceEGP": 8550,
-      "priceSource": "El Avocato Mobile Egypt – صفحة المنتج المباشرة",
-      "priceCheckedAt": "2026-11-26",
-      "priceStatus": "تحقق مباشر 26 نوفمبر 2026: صفحة El Avocato تعرض 8,550 جنيهًا لنسخة HONOR X5c Plus 4GB/128GB/4G باللون الأسود، مع In Stock وBuy now وAdd to cart. سعر متجر. صفحة Raneen المقابلة تعرض 10,079 جنيهًا لكنها Out of stock.",
+      "priceEGP": 8299,
+      "priceSource": "B.TECH Egypt – صفحة المنتج المباشرة",
+      "priceCheckedAt": "2026-12-02",
+      "priceStatus": "تحقق مباشر 2 ديسمبر 2026: صفحة B.TECH تعرض 8,299 جنيهًا لنسخة Honor X5C Plus 128GB/4GB/4G باللون Ocean Cyan، والبائع B.TECH؛ لا يظهر تصريح صريح بالمخزون، لذلك التوفر يحتاج تأكيدًا. صفحة El Avocato تعرض 8,550 جنيهًا مع In Stock وAdd to cart، لكن نصًا داخليًا في الصفحة يذكر 4,600 جنيه؛ لذلك أبقيت العرض البديل بحاجة إلى مراجعة المتجر.",
       "sourceLabel": "PriceTeq – مقارنة عروض المتاجر المصرية",
       "priceOffers": [
         {
@@ -925,11 +925,11 @@
           "checkedAt": "2026-11-26",
           "observedAt": "2026-11-26",
           "reviewedAt": "2026-11-26T13:17:26+02:00",
-          "availability": "in_stock",
+          "availability": "check_store",
           "priceType": "store",
           "currency": "EGP",
           "verificationMethod": "retailer_page",
-          "note": "تحقق مباشر 26 نوفمبر 2026: السعر 8,550 جنيهًا، والنسخة 4GB/128GB/4G مطابقة، والصفحة تعرض In Stock مع Buy now وAdd to cart."
+          "note": "فحص 2 ديسمبر 2026: كتلة الشراء تعرض 8,550 جنيهًا وIn Stock وAdd to cart لنسخة 4GB/128GB/4G، لكن نص SEO داخل الصفحة يذكر 4,600 جنيه؛ يلزم تأكيد السعر النهائي من المتجر."
         },
         {
           "merchant": "Raneen Egypt",
@@ -946,6 +946,20 @@
           "currency": "EGP",
           "verificationMethod": "retailer_page",
           "note": "تحقق مباشر 26 نوفمبر 2026: صفحة Raneen تعرض السعر 10,079 جنيهًا مع Out of stock. كما يظهر As low as 8,999 لكن البائع المحدد غير واضح، لذلك لم يُسجل كعرض صالح."
+        },
+        {
+          "merchant": "B.TECH Egypt",
+          "priceEGP": 8299,
+          "variant": "4GB RAM / 128GB / 4G – Ocean Cyan",
+          "source": "https://btech.com/en/p/1930916a-eb76-4851-a7d6-8118e30a81d8?offering_id=4075e2dc-b381-4b3b-984c-bbb70eb4d8db",
+          "sourceLabel": "B.TECH Egypt – صفحة المنتج المباشرة",
+          "checkedAt": "2026-12-02",
+          "observedAt": "2026-12-02",
+          "availability": "needs_confirmation",
+          "priceType": "store",
+          "currency": "EGP",
+          "verificationMethod": "retailer_page",
+          "note": "فحص مباشر 2 ديسمبر 2026: السعر 8,299 جنيهًا؛ المواصفات 128GB/4GB/4G، والبائع B.TECH. لم يظهر تصريح مخزون أو زر شراء صريح في الصفحة."
         }
       ],
       "source": "https://priceteq.com/eg/product/3914cff9-0615-4a66-b7cb-1a2dc1545089",

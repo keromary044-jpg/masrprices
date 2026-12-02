@@ -28,25 +28,35 @@
     "slug": "honor-x5c-plus",
     "name": "Honor X5c Plus 128GB / 4GB RAM",
     "category": "الموبايلات",
-    "price": 8555,
-    "date": "2026-11-02",
-    "merchant": "",
-    "source": "https://www.google.com/search?q=%22Honor%20X5c%20Plus%20128GB%20%2F%204GB%20RAM%22%20Egypt%20price",
-    "sourceLabel": "رابط بحث عن السعر",
+    "price": 8299,
+    "date": "2026-12-02",
+    "merchant": "B.TECH Egypt",
+    "source": "https://btech.com/en/p/1930916a-eb76-4851-a7d6-8118e30a81d8?offering_id=4075e2dc-b381-4b3b-984c-bbb70eb4d8db",
+    "sourceLabel": "صفحة المنتج المباشرة لدى B.TECH Egypt — التوفر يحتاج تأكيدًا",
     "offers": [
       {
-        "merchant": "Etisal Stores Egypt",
-        "price": 8555,
-        "variant": "128GB / 4GB RAM",
-        "source": "https://priceteq.com/eg/phones",
-        "checkedAt": "2026-11-02"
+        "merchant": "B.TECH Egypt",
+        "price": 8299,
+        "variant": "4GB RAM / 128GB / 4G – Ocean Cyan",
+        "source": "https://btech.com/en/p/1930916a-eb76-4851-a7d6-8118e30a81d8?offering_id=4075e2dc-b381-4b3b-984c-bbb70eb4d8db",
+        "checkedAt": "2026-12-02",
+        "availability": "needs_confirmation"
+      },
+      {
+        "merchant": "El Avocato Mobile Egypt",
+        "price": 8550,
+        "variant": "4GB RAM / 128GB / 4G – Black",
+        "source": "https://elavocatomobile.net/product/honor-x5c-plus-128gb-4gb-black/",
+        "checkedAt": "2026-12-02",
+        "availability": "check_store"
       }
     ],
     "details": {
       "brand": "Honor",
       "category": "اقتصادي ومتوسط",
       "release": "2026"
-    }
+    },
+    "priceAvailability": "needs_confirmation"
   },
   {
     "slug": "samsung-a07",
@@ -208,18 +218,19 @@
     "slug": "oppo-a6x",
     "name": "OPPO A6X 64GB / 4GB RAM",
     "category": "الموبايلات",
-    "price": 8999,
-    "date": "2026-11-02",
-    "merchant": "",
-    "source": "https://www.google.com/search?q=%22OPPO%20A6X%2064GB%20%2F%204GB%20RAM%22%20Egypt%20price",
-    "sourceLabel": "رابط بحث عن السعر",
+    "price": 9499,
+    "date": "2026-12-02",
+    "merchant": "Elghazawy Egypt",
+    "source": "https://elghazawy.com/en/product/38074270295469/OPPO%2BA6X%2BDual%2BSIM%2B64GB%2B4GB%2BRAM%2B4G%2BLTE%2B-%2BLight%2BBlue",
+    "sourceLabel": "صفحة المنتج المباشرة لدى Elghazawy Egypt — تحقق من المتجر",
     "offers": [
       {
-        "merchant": "متجر مصري عبر PriceTeq",
-        "price": 8999,
-        "variant": "التكوين الموضح في الاسم",
-        "source": "https://priceteq.com/eg/phones",
-        "checkedAt": "2026-11-02"
+        "merchant": "Elghazawy Egypt",
+        "price": 9499,
+        "variant": "4GB RAM / 64GB / 4G – Light Blue",
+        "source": "https://elghazawy.com/en/product/38074270295469/OPPO%2BA6X%2BDual%2BSIM%2B64GB%2B4GB%2BRAM%2B4G%2BLTE%2B-%2BLight%2BBlue",
+        "checkedAt": "2026-12-02",
+        "availability": "check_store"
       }
     ],
     "details": {
@@ -235,24 +246,26 @@
       "os": "راجع صفحة الشركة الرسمية",
       "connectivity": "حسب نسخة السوق",
       "build": "راجع صفحة الشركة الرسمية"
-    }
+    },
+    "priceAvailability": "check_store"
   },
   {
     "slug": "samsung-a17",
     "name": "Samsung Galaxy A17 128GB / 4GB RAM",
     "category": "الموبايلات",
-    "price": 11999,
-    "date": "2026-11-02",
-    "merchant": "",
-    "source": "https://www.google.com/search?q=%22Samsung%20Galaxy%20A17%20128GB%20%2F%204GB%20RAM%22%20Egypt%20price",
-    "sourceLabel": "رابط بحث عن السعر",
+    "price": 12799,
+    "date": "2026-12-02",
+    "merchant": "B.TECH Egypt — Best Electronics",
+    "source": "https://btech.com/en/p/samsung-galaxy-a17-128gb-4gb-ram-4g-dual-sim-light-blue?offering_id=ba914078-4c88-491a-b08c-0a4faeb905ec",
+    "sourceLabel": "صفحة المنتج المباشرة لدى B.TECH Egypt — التوفر يحتاج تأكيدًا",
     "offers": [
       {
-        "merchant": "متجر مصري عبر PriceTeq",
-        "price": 11999,
-        "variant": "التكوين الموضح في الاسم",
-        "source": "https://priceteq.com/eg/phones",
-        "checkedAt": "2026-11-02"
+        "merchant": "B.TECH Egypt — Best Electronics",
+        "price": 12799,
+        "variant": "4GB RAM / 128GB / 4G LTE – Light Blue",
+        "source": "https://btech.com/en/p/samsung-galaxy-a17-128gb-4gb-ram-4g-dual-sim-light-blue?offering_id=ba914078-4c88-491a-b08c-0a4faeb905ec",
+        "checkedAt": "2026-12-02",
+        "availability": "needs_confirmation"
       }
     ],
     "details": {
@@ -268,7 +281,8 @@
       "os": "راجع صفحة الشركة الرسمية",
       "connectivity": "حسب نسخة السوق",
       "build": "راجع صفحة الشركة الرسمية"
-    }
+    },
+    "priceAvailability": "needs_confirmation"
   },
   {
     "slug": "elc-mouse-speedlink",
