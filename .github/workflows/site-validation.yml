@@ -135,9 +135,13 @@ jobs:
               variant = re.sub(r"\\s+", "", str(offer.get("variant") or "")).lower()
               return all(spec in variant for spec in specs)
 
+          excluded_category = re.compile(r"أدوية|دواء|وقود|بنزين|سولار|ديزل|زيوت|شحوم|مواد\\s*تشحيم|أسهم|بورصة|أسلحة|سلاح|ذخيرة|سكاكين|كحول|تبغ|سجائر|نيكوتين|فيب|مخدرات|حشيش|قنب|ماريجوانا|CBD|مقامرة|مراهنات|رهان", re.I)
+          def category_is_allowed(product):
+              return not excluded_category.search(str(product.get("category") or ""))
+
           eligible_product_slugs = {
               item["slug"] for item in seo_products
-              if item.get("slug") and any(
+              if item.get("slug") and category_is_allowed(item) and any(
                   offer_is_fresh_verified(item, offer) for offer in item.get("offers", [])
               )
           }
