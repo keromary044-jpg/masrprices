@@ -1753,6 +1753,22 @@
           "currency": "EGP",
           "taxIncluded": true,
           "verificationMethod": "price_aggregator"
+        },
+        {
+          "merchant": "K&M The Future Makers",
+          "priceEGP": 14495,
+          "variant": "4GB RAM / 128GB / 4G LTE – Black",
+          "source": "https://btech.com/en/p/samsung-galaxy-a17-128gb-4gb-ram-4g-dual-sim-black?offering_id=424faca7-6836-4cf3-b661-6b784674f2e0",
+          "sourceLabel": "B.TECH Egypt – صفحة المنتج المباشرة",
+          "checkedAt": "2026-12-19",
+          "observedAt": "2026-12-19",
+          "availability": "check_store",
+          "priceType": "store",
+          "currency": "EGP",
+          "retailerUrl": "https://btech.com/en/p/samsung-galaxy-a17-128gb-4gb-ram-4g-dual-sim-black?offering_id=424faca7-6836-4cf3-b661-6b784674f2e0",
+          "verificationMethod": "retailer_page",
+          "reviewedAt": "2026-12-19T08:56:25+02:00",
+          "note": "فحص صفحة B.TECH المباشرة بتاريخ 19 ديسمبر 2026: السعر الظاهر 14,495 جنيهًا لنسخة 4GB/128GB/4G باللون الأسود، والبائع K&M The Future Makers مع ضمان سنة. الصفحة لا تعرض تصريح مخزون صريح؛ لذلك الحالة check_store ولا يُعتمد كسعر أساسي متاح للشراء."
         }
       ],
       "priceObservedAt": "2026-12-02",
