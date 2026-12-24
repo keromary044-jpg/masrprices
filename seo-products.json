@@ -86,18 +86,19 @@
     "slug": "xiaomi-redmi-a7",
     "name": "Xiaomi Redmi A7 64GB / 3GB RAM",
     "category": "الموبايلات",
-    "price": 7900,
-    "date": "2026-11-02",
-    "merchant": "",
-    "source": "https://www.google.com/search?q=%22Xiaomi%20Redmi%20A7%2064GB%20%2F%203GB%20RAM%22%20Egypt%20price",
-    "sourceLabel": "رابط بحث عن السعر",
+    "price": 7800,
+    "date": "2026-12-22",
+    "merchant": "Anoshka Store",
+    "source": "https://annoshka.com/ar/product/xiaomi-redmi-a7-3gb-ram-64gb/",
+    "sourceLabel": "صفحة المنتج المباشرة لدى Anoshka Store",
     "offers": [
       {
-        "merchant": "متجر مصري عبر PriceTeq",
-        "price": 7900,
-        "variant": "التكوين الموضح في الاسم",
-        "source": "https://priceteq.com/eg/phones",
-        "checkedAt": "2026-11-02"
+        "merchant": "Anoshka Store",
+        "price": 7800,
+        "variant": "3GB RAM / 64GB / 4G – Black",
+        "source": "https://annoshka.com/ar/product/xiaomi-redmi-a7-3gb-ram-64gb/",
+        "checkedAt": "2026-12-22",
+        "availability": "in_stock"
       }
     ],
     "details": {
@@ -113,7 +114,8 @@
       "os": "راجع صفحة الشركة الرسمية",
       "connectivity": "حسب نسخة السوق",
       "build": "راجع صفحة الشركة الرسمية"
-    }
+    },
+    "priceAvailability": "in_stock"
   },
   {
     "slug": "realme-c100i",
