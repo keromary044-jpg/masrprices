@@ -146,11 +146,14 @@
   {
     "slug": "elc-printer-canon",
     "name": "طابعة Canon PIXMA TS3640 متعددة الوظائف",
-    "price": 2924,
-    "date": "2026-11-10",
+    "price": 3199,
+    "date": "2026-12-26",
     "category": "الإلكترونيات والملحقات (35)",
-    "sourceUrl": "https://priceteq.com/eg/product/1131c46c-3134-477c-b666-9c56e9c911f6",
-    "sourceType": "comparison"
+    "sourceUrl": "https://www.imediastores.com/product/canon-pixma-ts3640-wireless-colour-inkjet-printer/",
+    "sourceType": "retailer",
+    "sourceName": "iMedia Stores",
+    "priceCheckedAt": "2026-12-26",
+    "priceAvailability": "in_stock"
   },
   {
     "slug": "elc-headphones-majentk",
